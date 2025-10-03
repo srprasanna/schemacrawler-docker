@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "schemacrawler-ecountcore": {
+      "type": "http",
+      "url": "http://localhost:9192/mcp"
+    }
+  }
+}
