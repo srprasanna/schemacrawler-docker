@@ -3,6 +3,10 @@
     "schemacrawler-ecountcore": {
       "type": "http",
       "url": "http://localhost:9192/mcp"
+    },
+    "schemacrawler-cbaseapp": {
+      "type": "http",
+      "url": "http://localhost:9193/mcp"
     }
   }
 }

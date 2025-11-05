@@ -23,3 +23,28 @@ services:
       - 9192:9191 # The host port
     volumes:
     - ./data/schemacrawler-ecountcore:/home/schcrwlr
+
+  schemacrawler-cbaseapp:
+    image: schemacrawler/schemacrawler-ai:latest
+    container_name: schemacrawler-cbaseapp
+    stdin_open: true
+    tty: true
+    environment:
+    # See https://www.schemacrawler.com/database-support.html
+    # for connecting to other databases
+      # (put these in your .env file)
+      SCHCRWLR_SERVER: sqlserver
+      SCHCRWLR_INFO_LEVEL: maximum
+      SCHCRWLR_LOG_LEVEL: INFO
+      SCHCRWLR_MCP_SERVER_TRANSPORT: http
+      SCHCRWLR_DATABASE: ${SCHCRWLR_CBASEAPP_DATABASE}
+      SCHCRWLR_HOST: ${SCHCRWLR_CBASEAPP_HOST}
+      SCHCRWLR_PORT: ${SCHCRWLR_CBASEAPP_PORT}
+      SCHCRWLR_DATABASE_USER: ${SCHCRWLR_CBASEAPP_DATABASE_USER}
+      SCHCRWLR_DATABASE_PASSWORD: ${SCHCRWLR_CBASEAPP_DATABASE_PASSWORD}
+      # Set the server port
+      SERVER_PORT: 9191   # Set the container port
+    ports:
+      - 9193:9191 # The host port
+    volumes:
+    - ./data/schemacrawler-cbaseapp:/home/schcrwlr
